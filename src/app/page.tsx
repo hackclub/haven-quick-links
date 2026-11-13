@@ -1,3 +1,11 @@
+import type { IconType } from "react-icons";
+import { SiGodotengine } from "react-icons/si";
+import {
+  TbBrandGithub,
+  TbBrandSlack,
+  TbCampfire,
+  TbUpload,
+} from "react-icons/tb";
 import Image from "next/image";
 
 import { Modal } from "./_components/modal";
@@ -113,6 +121,7 @@ const themeGuide = (
 
 type Tile = {
   title: string;
+  icon: IconType;
   body: string;
   glow?: boolean;
 } & (
@@ -123,27 +132,32 @@ type Tile = {
 const links: Tile[] = [
   {
     title: "Join Slack",
+    icon: TbBrandSlack,
     body: "Free programs, events & more!",
     href: "https://hackclub.com/slack/",
   },
   {
     title: "Submit game",
+    icon: TbUpload,
     body: "You need to submit for your T‑Shirt!",
     href: "https://hack.club/submit",
     glow: true,
   },
   {
     title: "Get Godot",
+    icon: SiGodotengine,
     body: "A free and easy-to-learn game engine!",
     modal: { title: "Let’s make a game!", content: godot },
   },
   {
     title: "Push to GitHub",
+    icon: TbBrandGithub,
     body: "A quick video if you’ve never done it",
     modal: { title: "Push to GitHub", content: github, wide: true },
   },
   {
     title: "Past games",
+    icon: TbCampfire,
     body: "Hundreds of games from Campfire",
     href: "https://ember.hackclub.com",
   },
@@ -182,7 +196,7 @@ export default function Home() {
             priority
             className="h-[var(--logo-h)] w-auto drop-shadow-[0_2px_6px_rgba(237,86,21,0.5)]"
           />
-          <h1 className="font-display leading-[0.85] tracking-[-0.05em] text-white [text-shadow:0_0_4px_var(--color-haven-orange-deep)]">
+          <h1 className="font-display leading-[0.85] tracking-[-0.05em] whitespace-nowrap text-white [text-shadow:0_0_4px_var(--color-haven-orange-deep)]">
             Quick links
           </h1>
         </header>
@@ -200,13 +214,22 @@ export default function Home() {
 
         {/* Flex-wrap, not grid, so an odd last row sits centered. */}
         <ul className="flex w-full flex-wrap justify-center gap-[var(--tile-gap)]">
-          {links.map((link) => {
+          {links.map((link, i) => {
+            // On phones the odd one out spans the row, so its icon fits beside the title.
+            const spans = i === links.length - 1;
             const inner = (
               <>
-                <span className="font-display text-tile block leading-none tracking-[-0.04em]">
+                {/* Phones: icon above the title, so narrow tiles don't squeeze it. Wider: icon beside it. */}
+                <span
+                  className={`font-display text-tile flex items-center justify-center leading-none tracking-[-0.04em] text-balance sm:flex-row sm:gap-[0.3em] ${spans ? "flex-row gap-[0.3em]" : "flex-col gap-[0.2em]"}`}
+                >
+                  <link.icon
+                    aria-hidden="true"
+                    className={`size-[0.85em] shrink-0 sm:size-[0.9em] sm:translate-y-[0.08em] ${spans ? "translate-y-[0.08em]" : ""}`}
+                  />
                   {link.title}
                 </span>
-                <span className="text-small mt-[0.3em] block leading-tight opacity-80">
+                <span className="text-small mt-[0.3em] block leading-tight text-balance opacity-80">
                   {link.body}
                 </span>
               </>
@@ -214,7 +237,7 @@ export default function Home() {
             return (
               <li
                 key={link.title}
-                className="basis-[calc(50%-var(--tile-gap)/2)] sm:basis-[calc(33.333%-var(--tile-gap)*2/3)]"
+                className={`sm:basis-[calc(33.333%-var(--tile-gap)*2/3)] ${spans ? "basis-full" : "basis-[calc(50%-var(--tile-gap)/2)]"}`}
               >
                 {"modal" in link ? (
                   <Modal
@@ -240,7 +263,7 @@ export default function Home() {
           })}
         </ul>
 
-        <div className="text-note max-w-[34em] rounded-[1.25rem] bg-white/70 px-[1.2em] py-[0.9em] text-center leading-snug">
+        <div className="text-note max-w-[34em] rounded-[1.25rem] bg-white/70 px-[1.2em] py-[0.9em] text-center leading-snug text-balance">
           <p>
             Stuck? Grab an organizer or ask a volunteer!
             <span className="mt-[0.25em] block text-[0.9em]">

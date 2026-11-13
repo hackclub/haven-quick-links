@@ -2,7 +2,8 @@
 
 /* Tokens copied from haven.hackclub.com (haven/src/styles/global.css). */
 @theme {
-  --font-display: var(--font-darumadrop), var(--font-jua), ui-rounded, sans-serif;
+  --font-display:
+    var(--font-darumadrop), var(--font-jua), ui-rounded, sans-serif;
   --font-body: var(--font-jua), ui-rounded, system-ui, sans-serif;
 
   --color-haven-green: #b8c220;
@@ -24,11 +25,19 @@
   --logo-h: clamp(2.75rem, 11svh, 8.5rem);
   --hedgehog-h: clamp(3rem, 11svh, 8rem);
   --content-w: clamp(20rem, 95svh, 64rem);
-  --page-py: clamp(1rem, 4svh, 4rem);
-  --gap: clamp(0.5rem, 2.2svh, 1.75rem);
+  --page-py: clamp(0.75rem, 4svh, 4rem);
+  --gap: clamp(0.5rem, 1.7svh, 1.75rem);
   --tile-gap: clamp(0.5rem, 1.6svh, 1.1rem);
   --tile-px: clamp(0.6rem, 1.5svh, 1.25rem);
-  --tile-py: clamp(0.55rem, 2.2svh, 2rem);
+  --tile-py: clamp(0.5rem, 1.8svh, 2rem);
+}
+
+/* Short phones: a smaller logo and slimmer tiles keep everything on one screen. */
+@media (max-height: 700px) {
+  :root {
+    --logo-h: clamp(2.5rem, 9svh, 8.5rem);
+    --tile-py: clamp(0.4rem, 1.4svh, 2rem);
+  }
 }
 
 body {
@@ -73,107 +82,57 @@ body::before {
   }
 }
 
-/* Theme reveal: each letter drops in and bounces back, the guide link floats up after. */
-.bounce-in {
-  animation: bounce-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
+/* Theme reveal: the guide link floats up once the theme has un-blurred. */
 .fade-up {
-  animation: fade-up 0.5s ease-out 0.9s both;
+  animation: fade-up 0.5s ease-out 0.5s both;
 }
-/* A soft light sweep across the gold cover, asking to be tapped. */
-.sheen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    100deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.75) 50%,
-    transparent 70%
-  );
-  transform: translateX(-120%);
-  animation: sheen 2.8s ease-in-out infinite;
-}
-/* Flat flip: the pill squashes shut, the faces swap at the closed point, then it springs open. */
-.flip {
-  animation: flip 0.6s ease-in-out both;
-}
-.flip-out {
-  animation: flip-out 0.6s both;
-}
-.flip-in {
-  animation: flip-in 0.6s both;
-}
-@keyframes flip {
-  0% {
-    transform: scaleY(1);
-  }
-  45% {
-    transform: scaleY(0);
-  }
-  75% {
-    transform: scaleY(1.15);
-  }
-  100% {
-    transform: scaleY(1);
-  }
-}
-/* steps(1, end) holds each value until the next keyframe, so the swap is instant at 45%. */
-@keyframes flip-out {
-  0% {
-    opacity: 1;
-    animation-timing-function: steps(1, end);
-  }
-  45%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes flip-in {
-  0% {
-    opacity: 0;
-    animation-timing-function: steps(1, end);
-  }
-  45%,
-  100% {
-    opacity: 1;
-  }
-}
-
 .fade-in {
   animation: fade-in 0.2s ease-out;
 }
+/* The hidden theme: blurred and washed toward white, like breath on a cold window. */
+.frosted {
+  filter: blur(0.18em);
+  opacity: 0.55;
+}
+.frost-out {
+  animation: frost-out 0.4s ease-out both;
+}
+@keyframes frost-out {
+  to {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+.unblur {
+  animation: unblur 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes unblur {
+  0% {
+    filter: blur(0.18em);
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  60% {
+    filter: blur(0);
+    transform: scale(1.12);
+  }
+  100% {
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
 /* A prompt card being dealt onto the deck. */
 .deal-in {
   animation: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-@keyframes bounce-in {
-  0% {
-    opacity: 0;
-    transform: translateY(-1.2em) scale(0.6);
-  }
-  45% {
-    opacity: 1;
-    transform: translateY(0.12em) scale(1.08, 0.9);
-  }
-  70% {
-    transform: translateY(-0.12em);
-  }
-}
 @keyframes fade-up {
   from {
     opacity: 0;
     transform: translateY(0.5em);
   }
 }
-@keyframes sheen {
-  60%,
-  100% {
-    transform: translateX(120%);
-  }
-}
-
 /* Godot modal: bouncy pop-in and a hedgehog that won't sit still. */
 .pop-in[open] {
   animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
