@@ -65,105 +65,17 @@ body::before {
   border-radius: 4px;
 }
 
-/* Submit tile: a gold ring with a halo that breathes, so it reads as the one to tap. */
+/* Submit tile: a gold ring and halo, so it reads as the one to tap. */
 .gold-glow {
   box-shadow:
     0 0 0 3px #f5a300,
     0 0 0 6px rgba(255, 255, 255, 0.7),
     0 0 26px 8px rgba(255, 196, 0, 0.9);
-  animation: gold-breathe 2.4s ease-in-out infinite;
-}
-@keyframes gold-breathe {
-  50% {
-    box-shadow:
-      0 0 0 3px #f5a300,
-      0 0 0 6px rgba(255, 255, 255, 0.9),
-      0 0 40px 14px rgba(255, 214, 0, 1);
-  }
-}
-
-/* Theme reveal: the guide link floats up once the theme has un-blurred. */
-.fade-up {
-  animation: fade-up 0.5s ease-out 0.5s both;
-}
-.fade-in {
-  animation: fade-in 0.2s ease-out;
 }
 /* The hidden theme: blurred and washed toward white, like breath on a cold window. */
 .frosted {
   filter: blur(0.18em);
   opacity: 0.55;
-}
-.frost-out {
-  animation: frost-out 0.4s ease-out both;
-}
-@keyframes frost-out {
-  to {
-    opacity: 0;
-    transform: scale(1.08);
-  }
-}
-.unblur {
-  animation: unblur 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-@keyframes unblur {
-  0% {
-    filter: blur(0.18em);
-    opacity: 0.55;
-    transform: scale(0.92);
-  }
-  60% {
-    filter: blur(0);
-    transform: scale(1.12);
-  }
-  100% {
-    filter: blur(0);
-    transform: scale(1);
-  }
-}
-
-/* A prompt card being dealt onto the deck. */
-.deal-in {
-  animation: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(0.5em);
-  }
-}
-/* Godot modal: bouncy pop-in and a hedgehog that won't sit still. */
-.pop-in[open] {
-  animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.pop-in[open]::backdrop {
-  animation: fade-in 0.2s ease-out;
-}
-.wiggle {
-  animation: wiggle 1.6s ease-in-out infinite;
-  transform-origin: bottom center;
-}
-
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    transform: scale(0.85) rotate(-4deg);
-  }
-}
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes wiggle {
-  0%,
-  100% {
-    transform: rotate(-6deg);
-  }
-  50% {
-    transform: rotate(6deg) translateY(-3px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

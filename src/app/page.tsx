@@ -8,12 +8,14 @@ import {
 } from "react-icons/tb";
 import Image from "next/image";
 
+import { ButtonLink } from "~/components/motion/button/base";
+
 import { Modal } from "./_components/modal";
 import { PromptDeck } from "./_components/prompt-deck";
 import { ThemeReveal } from "./_components/theme-reveal";
 
 const modalButton =
-  "flex items-center justify-between gap-3 rounded-2xl px-5 py-4 font-display text-2xl leading-none tracking-[-0.04em] transition-transform duration-150 hover:-translate-y-0.5 hover:-rotate-1";
+  "flex h-auto w-full items-center justify-between gap-3 rounded-2xl px-5 py-4 font-display text-2xl leading-none tracking-[-0.04em]";
 
 const godot = (
   <>
@@ -22,30 +24,32 @@ const godot = (
     </p>
     <ol className="mt-5 flex flex-col gap-3">
       <li>
-        <a
+        <ButtonLink
+          pressScale={0.97}
           href="https://godotengine.org/download/"
           target="_blank"
           rel="noreferrer"
-          className={`${modalButton} bg-haven-orange-deep text-white shadow-[0_4px_0_#b8400f]`}
+          className={`${modalButton} bg-haven-orange-deep hover:bg-haven-orange-deep text-white shadow-[0_4px_0_#b8400f]`}
         >
           <span>
             <span className="mr-2 opacity-70">1</span>Download Godot
           </span>
           <span aria-hidden="true">↓</span>
-        </a>
+        </ButtonLink>
       </li>
       <li>
-        <a
+        <ButtonLink
+          pressScale={0.97}
           href="https://docs.godotengine.org/en/stable/getting_started/first_2d_game/index.html"
           target="_blank"
           rel="noreferrer"
-          className={`${modalButton} border-haven-yellow border-2 bg-white shadow-[0_4px_0_var(--color-haven-yellow)]`}
+          className={`${modalButton} border-haven-yellow text-haven-brown hover:text-haven-brown border-2 bg-white shadow-[0_4px_0_var(--color-haven-yellow)] hover:bg-white`}
         >
           <span>
             <span className="mr-2 opacity-50">2</span>Make your first game
           </span>
           <span aria-hidden="true">→</span>
-        </a>
+        </ButtonLink>
       </li>
     </ol>
     <p className="mt-5 text-center text-sm opacity-70">
@@ -150,10 +154,10 @@ const links: Tile[] = [
     modal: { title: "Let’s make a game!", content: godot },
   },
   {
-    title: "Push to GitHub",
+    title: "Publish Your Code",
     icon: TbBrandGithub,
     body: "A quick video if you’ve never done it",
-    modal: { title: "Push to GitHub", content: github, wide: true },
+    modal: { title: "Publish Your Code", content: github, wide: true },
   },
   {
     title: "Past games",
@@ -170,12 +174,11 @@ const contacts = [
 ];
 
 const tile =
-  "flex h-full w-full flex-col items-center justify-center rounded-[1.25rem] px-[var(--tile-px)] py-[var(--tile-py)] text-center";
-const motion =
-  "transition duration-150 hover:-translate-y-0.5 hover:-rotate-2 hover:bg-white";
-const liveTile = `${tile} ${motion} bg-white/85 shadow-[0_0_6px_rgba(255,208,89,0.8)]`;
+  "flex h-full w-full flex-col items-center justify-center gap-0 rounded-[1.25rem] px-[var(--tile-px)] py-[var(--tile-py)] text-center";
+// beUI's Button supplies the spring press and hover lift; these are just Haven colours.
+const liveTile = `${tile} h-full text-haven-brown bg-white/85 shadow-[0_0_6px_rgba(255,208,89,0.8)] hover:bg-white hover:text-haven-brown`;
 // The one tile that matters most at the end of the jam: a gold ring and halo.
-const goldTile = `${tile} ${motion} gold-glow bg-white`;
+const goldTile = `${tile} h-full text-haven-brown gold-glow bg-white hover:bg-white hover:text-haven-brown`;
 
 export default function Home() {
   return (
@@ -205,7 +208,8 @@ export default function Home() {
           Need ideas?{" "}
           <Modal
             trigger="Read our theme guide"
-            triggerClassName="text-haven-orange-deep underline underline-offset-2 hover:text-haven-brown"
+            // Reset the button's own size, so it sits inline like a text link.
+            triggerClassName="text-haven-orange-deep hover:text-haven-brown h-auto gap-0 rounded-none px-0 align-baseline font-[inherit] text-[length:inherit] leading-[inherit] underline underline-offset-2 hover:bg-transparent"
             title="Theme guide"
           >
             {themeGuide}
@@ -221,7 +225,7 @@ export default function Home() {
               <>
                 {/* Phones: icon above the title, so narrow tiles don't squeeze it. Wider: icon beside it. */}
                 <span
-                  className={`font-display text-tile flex items-center justify-center leading-none tracking-[-0.04em] text-balance sm:flex-row sm:gap-[0.3em] ${spans ? "flex-row gap-[0.3em]" : "flex-col gap-[0.2em]"}`}
+                  className={`font-display flex items-center text-[length:min(var(--text-tile),11cqi)] sm:text-[length:min(var(--text-tile),10cqi)] justify-center leading-none tracking-[-0.04em] whitespace-nowrap sm:flex-row sm:gap-[0.3em] ${spans ? "flex-row gap-[0.3em]" : "flex-col gap-[0.2em]"}`}
                 >
                   <link.icon
                     aria-hidden="true"
@@ -237,7 +241,7 @@ export default function Home() {
             return (
               <li
                 key={link.title}
-                className={`sm:basis-[calc(33.333%-var(--tile-gap)*2/3)] ${spans ? "basis-full" : "basis-[calc(50%-var(--tile-gap)/2)]"}`}
+                className={`[container-type:inline-size] sm:basis-[calc(33.333%-var(--tile-gap)*2/3)] ${spans ? "basis-full" : "basis-[calc(50%-var(--tile-gap)/2)]"}`}
               >
                 {"modal" in link ? (
                   <Modal
@@ -249,14 +253,16 @@ export default function Home() {
                     {link.modal.content}
                   </Modal>
                 ) : (
-                  <a
+                  <ButtonLink
+                    variant="ghost"
+                    pressScale={0.96}
                     href={link.href}
                     target="_blank"
                     rel="noreferrer"
                     className={link.glow ? goldTile : liveTile}
                   >
                     {inner}
-                  </a>
+                  </ButtonLink>
                 )}
               </li>
             );

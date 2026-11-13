@@ -1,9 +1,23 @@
 "use client";
 
+import { X } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
-import { useId, useRef, useState } from "react";
+import { useId } from "react";
 
-/** A trigger button plus a native <dialog>: focus trap, Esc to close and top-layer stacking for free. */
+import {
+  CenterMorphModal,
+  CenterMorphModalClose,
+  CenterMorphModalContent,
+  CenterMorphModalTrigger,
+} from "~/components/motion/center-morph-modal";
+import { Button } from "~/components/motion/button/base";
+
+/**
+ * beUI's Center Morph Modal in Haven colours. Its content only mounts while
+ * open, so a video stops the moment it closes and the theme guide always
+ * starts from card 1.
+ */
 export function Modal({
   trigger,
   triggerClassName,
@@ -18,59 +32,69 @@ export function Modal({
   wide?: boolean;
   children: React.ReactNode;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  // Content mounts only while open, so a video stops playing the moment the modal closes.
-  const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => {
-          setOpen(true);
-          dialog.current?.showModal();
-        }}
-        className={`cursor-pointer ${triggerClassName}`}
-      >
-        {trigger}
-      </button>
-
-      <dialog
-        ref={dialog}
-        aria-labelledby={titleId}
-        onClose={() => setOpen(false)}
-        // A click that lands on the dialog itself (not its content) is a backdrop click.
-        onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
-        className={`pop-in m-auto ${wide ? "w-[min(100%-2rem,56rem,calc((100svh-18rem)*16/9))]" : "w-[min(100%-2rem,30rem)]"} max-w-none overflow-visible text-left rounded-[1.75rem] border-4 border-haven-yellow bg-[#fffaf0] p-0 text-haven-brown backdrop:bg-haven-orange-deep/40 backdrop:backdrop-blur-sm`}
-      >
-        <Image
-          src="/daven.webp"
-          alt=""
-          width={108}
-          height={108}
-          className="wiggle absolute -top-14 left-6 w-20"
-        />
-        <button
-          type="button"
-          onClick={() => dialog.current?.close()}
-          aria-label="Close"
-          className="absolute top-3 right-3 z-10 grid size-10 cursor-pointer place-items-center rounded-full text-3xl leading-none text-haven-brown/60 hover:bg-haven-yellow/40 hover:text-haven-brown"
+    <CenterMorphModal>
+      <CenterMorphModalTrigger>
+        <Button
+          variant="ghost"
+          pressScale={0.96}
+          className={`cursor-pointer ${triggerClassName}`}
         >
-          ×
-        </button>
+          {trigger}
+        </Button>
+      </CenterMorphModalTrigger>
 
-        {/* Scrolls inside so a long modal still fits a short phone; the hedgehog stays outside it. */}
-        <div className="max-h-[min(85svh,44rem)] overflow-y-auto px-6 pt-8 pb-6 sm:px-8">
-          <h2
-            id={titleId}
-            className="pr-8 font-display text-4xl leading-[0.9] tracking-[-0.05em] text-haven-orange-deep"
+      <CenterMorphModalContent
+        ariaLabel={title}
+        // Its built-in close button uses shadcn colour tokens this site doesn't define.
+        showCloseButton={false}
+        backdropClassName="bg-haven-orange-deep/30"
+        className={`text-haven-brown border-haven-yellow border-4 bg-[#fffaf0] text-left ${
+          wide
+            ? "max-w-[min(56rem,calc((100svh-18rem)*16/9))]"
+            : "max-w-[30rem]"
+        }`}
+      >
+        <CenterMorphModalClose>
+          <button
+            type="button"
+            aria-label="Close"
+            className="text-haven-brown/60 hover:bg-haven-yellow/40 hover:text-haven-brown absolute top-4 right-4 z-10 grid size-9 cursor-pointer place-items-center rounded-full transition-colors"
           >
-            {title}
-          </h2>
-          {open && children}
+            <X className="size-5" aria-hidden="true" />
+          </button>
+        </CenterMorphModalClose>
+
+        {/* Scrolls inside so a long modal still fits a short phone. */}
+        <div className="max-h-[min(85svh,44rem)] overflow-x-hidden overflow-y-auto px-6 pt-6 pb-6 sm:px-8">
+          <div className="flex items-center gap-3 pr-10">
+            {/* Daven hops once the panel has unfolded. */}
+            <motion.div
+              className="shrink-0"
+              animate={reduce ? undefined : { y: [0, -12, 0] }}
+              transition={{ delay: 0.4, duration: 0.42, ease: ["easeOut", "easeIn"] }}
+            >
+              <Image
+                src="/daven.webp"
+                alt=""
+                width={108}
+                height={108}
+                className="size-12"
+              />
+            </motion.div>
+            <h2
+              id={titleId}
+              className="font-display text-haven-orange-deep text-3xl leading-[0.9] tracking-[-0.05em] sm:text-4xl"
+            >
+              {title}
+            </h2>
+          </div>
+          {children}
         </div>
-      </dialog>
-    </>
+      </CenterMorphModalContent>
+    </CenterMorphModal>
   );
 }
